@@ -35,6 +35,7 @@ import BuyCooldownCountdown from '@/components/common/BuyCooldownCountdown';
 import KeyHolderList from '@/components/common/KeyHolderList';
 import CommentSection from '@/components/common/CommentSection';
 import KeySocialFeed from '@/components/common/KeySocialFeed';
+import KeyCommunityPollsSection from '@/components/common/KeyCommunityPollsSection';
 import KeyHolderLeaderboard from '@/components/common/KeyHolderLeaderboard';
 import KeyRatingSummary from '@/components/common/KeyRatingSummary';
 import RatingForm from '@/components/common/RatingForm';
@@ -659,6 +660,12 @@ function CreatorDetailPageContent() {
 		}
 	};
 
+	const transferRestrictions = {
+		allowlist_enabled: creator?.allowlist_enabled ?? false,
+		allowlist_size: creator?.allowlist_size ?? creator?.whitelist?.length ?? 0,
+		transfer_lock_seconds: creator?.transfer_lock_seconds ?? 0,
+	};
+
 	const creatorHandle =
 		creator?.socialHandle?.trim() || creator?.instructorId || '';
 	const canonicalUrl = creator
@@ -1001,6 +1008,7 @@ function CreatorDetailPageContent() {
 							avatarUrl={displayAvatar}
 							bio={displayDescription}
 							priceStroops={resolveCreatorKeyPriceStroops(creator)}
+							transferRestrictions={transferRestrictions}
 							showBackButton={hasMounted}
 							isOnChainLoading={isOnChainLoading}
 							onBack={() => {
@@ -1916,6 +1924,14 @@ function CreatorDetailPageContent() {
 					tiers={creator.subscriptionTiers ?? []}
 					walletAddress={userAddress}
 				/>
+
+				<SectionErrorBoundary sectionName="community polls">
+					<KeyCommunityPollsSection
+						keyId={creator.id}
+						creatorAddress={creator.instructorId}
+						userHolding={holdingsCount}
+					/>
+				</SectionErrorBoundary>
 
 				<div className="rounded-[2rem] border border-white/10 bg-white/[0.02] p-6 shadow-2xl backdrop-blur-md md:p-8">
 					<h2 className="mb-6 font-grotesque text-xl font-black tracking-tight text-white">
